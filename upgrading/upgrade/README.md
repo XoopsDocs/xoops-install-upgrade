@@ -1,30 +1,29 @@
-# Upgrading
+# Upgrade: overview
 
-The XOOPS Upgrader examines your XOOPS installation and applies any needed patches to make it compatible with the new XOOPS code. Patches may include database changes, adding default settings for new configuration items, file and data updates, and more.
+An upgrade has two parts: you copy the new files over the old ones, and the upgrade wizard adapts the database.
 
-The upgrader is tested against a variety of XOOPS installations, both old and new, but the process is smoothest with the most recent XOOPS releases. If you are upgrading an older system and need help, please visit our support forums at [https://xoops.org/modules/newbb/](https://xoops.org/modules/newbb/)
+**Try it on a copy of your site first.** [Move a site](../../moving-a-site/moving.md) describes how to make one.
 
-## About XOOPS 2.7.0 Upgrades
+## Which way for which version?
 
-XOOPS 2.7.0 introduces **Smarty 4** as its templating engine (XOOPS 2.5.x used Smarty 3). Smarty 4 is stricter than Smarty 3 about template syntax, and some custom themes and module templates may need adjustments before they will work correctly on 2.7.0.
+| Your version | What to do |
+| :--- | :--- |
+| 2.7.0 to 2.7.4, or a test version of 2.7.5 | Upgrade directly |
+| 2.5.11 | Upgrade directly. Check your PHP version first: 2.7 needs PHP 8.2 or higher. |
+| Older than 2.5.11 | Upgrade to [2.5.11](https://github.com/XOOPS/xoops/releases/tag/v2.5.11.5) first and check the site. Then change the PHP version and upgrade to 2.7. |
 
-For this reason, XOOPS 2.7.0 ships with a **preflight scanner** that examines your existing themes and module templates for known Smarty 4 incompatibilities. You should run this scanner _before_ launching the main upgrader. See the [Preflight Check](preflight.md) page for details.
+You find your version in the administration area.
 
-Another welcome change in 2.7.0: copying the new distribution over your existing site **no longer overwrites existing configuration files** such as `mainfile.php` and `xoops_data/data/secure.php`. You still need to be careful with customized themes and other files you may have edited — those are not protected by this behaviour, and the guidance in [Preparations for Upgrade](ustep-01.md) about preserving customizations still applies.
+> **XOOPS 2.8:** We recommend to upgrade to 2.7.5 first, check the site, and then go on to 2.8. It needs PHP 8.4 or higher.
 
-## Quick Overview
+## The steps
 
-1. Make a full backup of site files and database.
-2. It may be helpful to enable debugging in System Options → Preferences → General Settings.
-3. It is wise to turn your site off in System Options → Preferences → General Settings.
-4. Copy the contents of the distribution `htdocs` directory into your web root directory. In XOOPS 2.7.0, existing configuration files will not be overwritten.
-5. Copy the contents of `htdocs/xoops_lib` to your relocated/renamed `xoops_lib` as applicable.
-6. Copy the contents of `htdocs/xoops_data` to your relocated/renamed `xoops_data` as applicable.
-7. Copy the distribution `upgrade` directory into your web root directory.
-8. **Run `/upgrade/preflight.php`** and follow the [Preflight Check](preflight.md) guidance until the scan is clean.
-9. Point your browser to _your-site-url_/upgrade/ and follow the prompts.
-10. Log in and step through any needed updates with the "Continue" button.
-11. At the end, upgrade the System module.
-12. Also update `pm`, `profile` and `protector` modules if installed.
-13. **Delete the `upgrade` directory** from your web root. Also delete the `install` directory if one is present.
-14. Don't forget to turn your site back on.
+1. [Back up](ustep-01.md) the files and the database, and turn the site off.
+2. [Copy the new files](ustep-01.md#copy-the-new-files). Replace the folder `vendor` in `xoops_lib`; do not copy over it.
+3. Run the [preflight check](preflight.md). It looks for templates that no longer work.
+4. [Run the upgrade](ustep-02.md).
+5. [Update the modules, delete the upgrade folder](ustep-04.md), and turn the site on again.
+
+For a small site, plan an hour. Most of the time goes into the backup and the upload.
+
+If something goes wrong, see [Problems](ustep-03.md). What is new in 2.7 and what it means for your site is described in [What has changed](../../whats-new.md).

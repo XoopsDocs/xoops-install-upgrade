@@ -1,32 +1,29 @@
-# Database Connection​
+# Database
 
-This page collects the information about about the database user account that XOOPS will use.
+## Database connection
 
-After entering the requested information and correcting any issues, select the "Continue" button to proceed.
+Enter the data of the database account that you got from your host.
 
-![XOOPS Installer Database Connection](../../.gitbook/assets/installer-05.png)
+![Database connection](../../.gitbook/assets/installer-05.png)
 
-## Data Collected in This Step
+| Field | What to enter |
+| :--- | :--- |
+| Database | `mysql`, also for MariaDB. There is no other choice. |
+| Server hostname | Often `localhost`. Some hosts use another name; look in your hosting account. |
+| User name, Password | The database user |
+| Use persistent connection | Leave it off, unless your host recommends it |
 
-### Server connection
+## Database configuration
 
-#### Database
+![Database configuration](../../.gitbook/assets/installer-06.png)
 
-Currently, _mysql_ is the only available option.
+| Field | What to enter |
+| :--- | :--- |
+| Database name | The database for XOOPS. If it does not exist, the wizard tries to create it. On many hosting accounts you have to create it yourself first. |
+| Table prefix | The beginning of all table names. The wizard suggests one. Keep it, unless another XOOPS site uses the same database with the same prefix. |
+| Database character set | Keep `utf8mb4`. It covers all languages and emoji. |
+| Database collation | Keep the suggestion or leave it empty. It decides how texts are sorted. |
 
-#### Server hostname
+## If the connection fails
 
-Hostname of the database server. If you are unsure, _localhost_ works in most cases.
-
-#### User name
-
-The database user account that XOOPS should use to connect to the database server.
-
-#### Password
-
-Password of the database user account entered above.
-
-#### Use persistent connection
-
-Default is 'No'. Leave this blank if you are unsure.
-
+Check the user name and the password. On many hosting accounts, the names of the database and of the user start with the name of your account, such as `myaccount_xoops`. The user must also be assigned to the database.

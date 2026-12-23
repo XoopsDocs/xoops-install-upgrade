@@ -1,73 +1,67 @@
-# Notes for Developers
+# Notes for developers
 
-While the actual installation of XOOPS for development use is similar to the normal installation already described, there are key differences when building a developer ready system.
+To work on XOOPS itself, use the source code from Git in place of a release package.
 
-One big difference in a developer install is that instead of just focusing on the contents of the _htdocs_ directory, a developer install keeps all of the files, and keeps them under source code control using git.
+## The repository
 
-Another difference is that the _xoops\_data_ and _xoops\_lib_ directories can usually remain in place without renaming, as long as your development system is not directly accessible on the open internet \(i.e. on a private network, such as behind a router.\)
+All versions are in one repository, [XOOPS/xoops](https://github.com/XOOPS/xoops), with one branch for each line:
 
-Most developers work on a _localhost_ system, that has the source code, a web server stack, and any tools needed to work with the code and database.
+| Branch | Version |
+| :--- | :--- |
+| `2.5.x` | 2.5, security fixes only |
+| `2.7.x` | 2.7, the current release |
+| `2.8.x` | 2.8, in development |
 
-You can find more information in the [Tools of the Trade](../tools/tools.md) chapter.
+Send pull requests to the branch they are for. Corrections for `2.7.x` are merged into `2.8.x` regularly, so you do not need a second pull request.
 
-## Git and Virtual Hosts
+[Fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) the repository, then clone your fork:
 
-Most developers want to be able to stay up to date with current sources, and contribute changes back to the upstream [XOOPS/XoopsCore27 repository on GitHub](https://github.com/XOOPS/XoopsCore27). This means that instead of downloading a release archive, you will want to [fork](https://help.github.com/articles/fork-a-repo/) a copy of XOOPS and use **git** to [clone](https://help.github.com/categories/bootcamp/) that repository to your dev box.
+```text
+git clone -b 2.7.x https://github.com/YOUR-NAME/xoops.git
+```
 
-Since the repository has a specific structure, instead of _copying_ files from the _htdocs_ directory to your web server, it is better to point your web server to the htdocs folder inside your locally cloned repository. To accomplish this, we typically create a new _Virtual Host_, or _vhost_ that points to our git controlled source code.
+## The libraries
 
-In a [WAMP](http://www.wampserver.com/) environment, the default [localhost](http://localhost/) page has in the _Tools_ section a link to _Add a Virtual Host_ which leads here:
+**XOOPS 2.7:** the libraries are in Git, in `htdocs/xoops_lib/vendor`. There is nothing to install.
 
-![WAMP Add Virtual Host](../.gitbook/assets/wamp-vhost-03.png)
+**XOOPS 2.8:** Git does not contain the libraries. Install them with [Composer](https://getcomposer.org/) from the root folder of the source code:
 
-Using this you can set up a VirtualHost entry that will drop right into your \(still\) git controlled repository.
+```text
+cp composer.dist.json composer.json
+cp composer.dist.lock composer.lock
+composer install
+```
 
-Here is an example entry in `wamp64/bin/apache/apache2.x.xx/conf/extra/httpd-vhosts.conf`
+`composer install --no-dev` leaves out the tools for tests. Use `install`, not `update`, to get the versions that XOOPS was tested with. Your own `composer.json` is ignored by Git and stays yours. Do not take one over from 2.7; it asks for Smarty 4.
+
+## A local site
+
+Point a virtual host of your web server to the folder `htdocs` of your clone. Then the site always runs with the files from Git. In WampServer, use **Add a Virtual Host** on its start page.
+
+![Add a virtual host](../.gitbook/assets/wamp-vhost-03.png)
+
+For Apache, it looks like this:
 
 ```text
 <VirtualHost *:80>
     ServerName xoops.localhost
-    DocumentRoot "c:/users/username/documents/github/xoopscore27/htdocs"
-    <Directory  "c:/users/username/documents/github/xoopscore27/htdocs/">
-        Options +Indexes +Includes +FollowSymLinks +MultiViews
+    DocumentRoot "c:/projects/xoops/htdocs"
+    <Directory "c:/projects/xoops/htdocs/">
+        Options +FollowSymLinks
         AllowOverride All
         Require local
     </Directory>
 </VirtualHost>
 ```
 
-You might also need to add an entry in `Windows/System32/drivers/etc/hosts`:
+Then open `http://xoops.localhost/` and install as described in this guide. On a computer that others cannot reach, `xoops_data` and `xoops_lib` can stay where they are.
 
-```text
-127.0.0.1    xoops.localhost
-```
+At the end, the installer renames `install`. Git shows this as deleted files; do not commit that.
 
-Now, you can install on `http://xoops.localhost/` for testing, while keeping your repository intact, and keeping the webserver inside the htdocs directory with a simple URL. Plus, you can update your local copy of XOOPS to the latest master at any time without having to reinstall or copy files. And, you can make enhancements and fixes to the code to contribute back to XOOPS through GitHub.
+## Tools
 
-## Composer Dependencies
+* **Debugging:** copy `xoops_data/data/debug.dist.php` to `debug.php`. The comments in the file explain the settings.
+* **[DebugBar](https://github.com/XoopsModules27x/debugbar):** a module that shows queries, templates and messages at the bottom of each page. Do not install it on a live site.
+* **[XMF](https://github.com/XOOPS/xmf)**, the XOOPS Module Framework, is included. The [XMF Cookbook](https://xoops.gitbook.io/xmf-cookbook/) explains it with examples.
 
-XOOPS 2.7.0 uses [Composer](https://getcomposer.org/) to manage its PHP dependencies. The dependency tree lives in `htdocs/xoops_lib/` inside the source repository:
-
-* `composer.dist.json` is the master list of dependencies shipped with the release.
-* `composer.json` is the local copy, which you can customize for your development environment if needed.
-* `composer.lock` pins exact versions so installs are reproducible.
-* `vendor/` contains the installed libraries (Smarty 4, PHPMailer, HTMLPurifier, firebase/php-jwt, monolog, symfony/var-dumper, xoops/xmf, xoops/regdom, and others).
-
-For a fresh git clone of XOOPS 2.7.0, starting from the repo root, run:
-
-```text
-cd htdocs/xoops_lib
-composer install
-```
-
-Note that there is no `composer.json` at the repo root — the project lives under `htdocs/xoops_lib/`, so you must `cd` into that directory before running Composer.
-
-Release tarballs ship with `vendor/` pre-populated, but git clones may not. Keep `vendor/` intact on development installs — XOOPS will load its dependencies from there at runtime.
-
-The [XMF (XOOPS Module Framework)](https://github.com/XOOPS/xmf) library ships as a Composer dependency in 2.7.0, so you can use `Xmf\Request`, `Xmf\Database\TableLoad`, and related classes in your module code without any additional installation.
-
-## DebugBar Module
-
-XOOPS 2.7.0 ships a **DebugBar** module based on Symfony VarDumper. It adds a debug toolbar to rendered pages that exposes request, database, and template information. Install it from the Modules admin area on development and staging sites. Do not leave it installed on a public-facing production site unless you know you want to.
-
-
+How to contribute is described in [CONTRIBUTING](https://github.com/XOOPS/xoops/blob/2.7.x/CONTRIBUTING.md).

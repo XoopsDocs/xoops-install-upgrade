@@ -1,61 +1,56 @@
 # Table of contents
 
 * [The XOOPS Install & Upgrade Guide](README.md)
-* [The XOOPS Install & Upgrade Guide - en](en.md)
-* [Introduction](introduction.md)
-* [What's New in XOOPS 2.7.0](whats-new.md)
-* [Languages](langs.md)
 
-## Installation
+## Before you install
 
 * [Requirements](installation/requirements.md)
-* [Preparations](installation/preparations/README.md)
-  * [phpinfo](installation/preparations/phpinfo.md)
-* [Special Topics](installation/specialtopics.md)
-* [Installation](installation/installation/README.md)
-  * [Language Selection](installation/installation/step-01.md)
-  * [Welcome](installation/installation/step-02.md)
-  * [Configuration Check](installation/installation/step-03.md)
-  * [Path Setting](installation/installation/step-04.md)
-  * [Database Connection](installation/installation/step-05.md)
-  * [Database Configuration](installation/installation/step-06.md)
-  * [Save Configuration](installation/installation/step-07.md)
-  * [Table Creation](installation/installation/step-08.md)
-  * [Initial Settings](installation/installation/step-09.md)
-  * [Data Insertion](installation/installation/step-10.md)
-  * [Site Configuration](installation/installation/step-11.md)
-  * [Select Theme](installation/installation/step-12.md)
-  * [Modules Installation](installation/installation/step-13.md)
-  * [Welcome](installation/installation/step-14.md)
-  * [Cleanup](installation/installation/step-15.md)
+* [Prepare the installation](installation/preparations/README.md)
+* [Download and upload](installation/preparations/download-and-upload.md)
 
-## First Steps
+## Install
 
-* [Review System Settings](first-steps/firststeps/README.md)
-  * [Configure Email](first-steps/firststeps/email.md)
-  * [Add a module](first-steps/firststeps/modules.md)
+* [The installation wizard](installation/installation/README.md)
+  * [Language and server check](installation/installation/step-01.md)
+  * [Paths](installation/installation/step-04.md)
+  * [Database](installation/installation/step-05.md)
+  * [Save the configuration](installation/installation/step-07.md)
+  * [Tables and administrator](installation/installation/step-09.md)
+  * [Site configuration](installation/installation/step-11.md)
+  * [Theme](installation/installation/step-12.md)
+  * [Modules](installation/installation/step-13.md)
+  * [Finish](installation/installation/step-15.md)
 
-## Upgrading
+## After the installation
 
-* [Upgrading](upgrading/upgrade/README.md)
-  * [Preparations for Upgrade](upgrading/upgrade/ustep-01.md)
-  * [Preflight Check](upgrading/upgrade/preflight.md)
-  * [Running Upgrade](upgrading/upgrade/ustep-02.md)
-  * [Troubleshooting](upgrading/upgrade/ustep-03.md)
-  * [After the Upgrade](upgrading/upgrade/ustep-04.md)
+* [Secure your site](first-steps/firststeps/secure.md)
+* [Move xoops\_data and xoops\_lib](first-steps/firststeps/move-folders.md)
+* [Review the settings](first-steps/firststeps/README.md)
+* [Set up e-mail](first-steps/firststeps/email.md)
+* [Add a module](first-steps/firststeps/modules.md)
+* [Add a language](first-steps/firststeps/languages.md)
 
-## Moving a Site
+## Upgrade
 
-* [Moving a Site](moving-a-site/moving.md)
+* [Overview](upgrading/upgrade/README.md)
+  * [Back up and copy the files](upgrading/upgrade/ustep-01.md)
+  * [Preflight check](upgrading/upgrade/preflight.md)
+  * [Run the upgrade](upgrading/upgrade/ustep-02.md)
+  * [After the upgrade](upgrading/upgrade/ustep-04.md)
+  * [Problems](upgrading/upgrade/ustep-03.md)
+* [What has changed](whats-new.md)
 
-## Notes for Developers
+## Move a site
 
-* [Notes for Developers](notes-for-developers/developers.md)
+* [Move a site](moving-a-site/moving.md)
 
-## Tools
+## For developers
 
-* [Tools of the Trade](tools/tools.md)
+* [Notes for developers](notes-for-developers/developers.md)
 
-## License
+## Reference
 
+* [Files the installer writes](reference/files.md)
+* [SELinux](installation/specialtopics.md)
+* [Tools](tools/tools.md)
 * [License](license.md)

@@ -1,0 +1,12 @@
+# Pages that were combined with others in December 2026
+redirects:
+  en: README.md
+  langs: first-steps/firststeps/languages.md
+  introduction: README.md
+  installation/preparations/phpinfo: installation/preparations/README.md
+  installation/installation/step-02: installation/installation/step-01.md
+  installation/installation/step-03: installation/installation/step-01.md
+  installation/installation/step-06: installation/installation/step-05.md
+  installation/installation/step-08: installation/installation/step-09.md
+  installation/installation/step-10: installation/installation/step-09.md
+  installation/installation/step-14: installation/installation/step-15.md

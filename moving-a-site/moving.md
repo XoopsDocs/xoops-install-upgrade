@@ -1,152 +1,78 @@
-# Moving a Site
+# Move a site
 
-It can be a very useful technique to prototype a new XOOPS site on a local system or a development server. It can also be very prudent to test a XOOPS upgrade on a copy of your production site first, just in case something goes wrong. To accomplish these, you need to be able to move your XOOPS site from one site to another. Here is what you need to know to successfully move your XOOPS site.
+You move a site when you change the host or the domain, when a site from your own computer goes online, or when you make a copy to test an upgrade.
 
-The first step is to establish your new site environment. The same items that are covered in the section [Advance Preparations](../installation/preparations/) apply here as well.
+A XOOPS site consists of files and a database. You copy both, and then adapt paths, address and database in two files and in the database itself.
 
-In review, those steps are:
+## 1. Prepare the new server
 
-* obtain hosting, including any domain name or email requirements
-* obtain a MySQL user account and password
-* obtain a MySQL database that above user has all privileges on
+You need the same as for a [new installation](../installation/preparations/README.md): web space, a database and its user. Use the same PHP version as on the old server, if possible, and change it later.
 
-The remainder of the process is quite similar to a normal install, but:
+Do **not** run the installer.
 
-* instead of copying the files from the XOOPS distribution, you will copy them from the existing site
-* instead of running the installer, you will import a database already populated
-* instead of entering answers in the installer, you will change the previous answers in the files and database
+## 2. Copy the files
 
-## Copy the Existing Site Files
+1. Turn the site off, so that nothing changes while you copy.
+2. Under **System → Maintenance**, clear the caches.
+3. Download the web root, `xoops_data` and `xoops_lib` completely, including `xoops_lib/vendor`.
 
-Make a full copy of files of your existing site to your local machine where you can edit them. If you are working with a remote host, you can use FTP to copy the files. You need a copy to work with even if the site is running on your local machine, just make another copy of the site's directories in that case.
+If the folders `smarty_cache`, `smarty_compile` and `xoops_cache` in `xoops_data/caches` still hold files, delete them from your copy. Keep `index.php`, `index.html` and `.htaccess`.
 
-It is important to remember to include the _xoops\_data_ and _xoops\_lib_ directories even if they were renamed and/or relocated.
+## 3. Adapt two files
 
-To make things smoother, you should eliminate cache and Smarty compiled templates files from your copy. These files will be recreated in your new environment, and might cause issues with old incorrect information being retained if not cleared. To do this, delete all files, except for _index.html_, in all three of these directories:
+Write down the old and the new values. You need them again in step 5.
 
-* _xoops\_data_/caches/smarty\_cache
-* _xoops\_data_/caches/smarty\_compile
-* _xoops\_data_/caches/xoops\_cache
+**`mainfile.php`:**
 
-> **Note:** Clearing `smarty_compile` is especially important when moving a site to or from XOOPS 2.7.0. XOOPS 2.7.0 uses Smarty 4, and Smarty 4 compiled templates are not interchangeable with Smarty 3 compiled templates. Leaving stale compiled files in place will cause template errors at first page load on the new site.
-
-### `xoops_lib` and Composer Dependencies
-
-XOOPS 2.7.0 manages its PHP dependencies through Composer, inside `xoops_lib/`. The `xoops_lib/vendor/` directory contains the third-party libraries that XOOPS needs at runtime (Smarty 4, PHPMailer, HTMLPurifier, etc.). When moving a site, you must copy the entire `xoops_lib/` tree — including `vendor/` — to the new host. Do not attempt to regenerate `vendor/` on the target host unless you are a developer who has customized `composer.json` and has Composer available on the target.
-
-## Setup the New Environment
-
-The same items that are covered in the section [Advance Preparations](../installation/preparations/) apply here as well. We will assume here that you have whatever hosting you will need for the site you are moving.
-
-### Key Information \(mainfile.php and secure.php\)
-
-Successfully moving a site involves changing any references to absolute file and path names, URLs, database parameters and access credentials.
-
-Two files, `mainfile.php` in your site's web root, and `data/secure.php` in your site's \(renamed and/or relocated\) _xoops\_data_ directory define your site's basic parameters, such as its URL, where is sits in the host file system, and how it connects to the database.
-
-You will need to know both what the values are in the old system, and what they will be in the new system.
-
-#### mainfile.php
-
-| Name | Old Value in mainfile.php | New Value in mainfile.php |
+| Constant | Example: old | Example: new |
 | :--- | :--- | :--- |
-| XOOPS\_ROOT\_PATH |  |  |
-| XOOPS\_PATH |  |  |
-| XOOPS\_VAR\_PATH |  |  |
-| XOOPS\_URL |  |  |
-| XOOPS\_COOKIE\_DOMAIN |  |  |
+| `XOOPS_ROOT_PATH` | `C:/wamp64/www/mysite` | `/home/you/public_html` |
+| `XOOPS_PATH` | `C:/wamp64/www/mysite/xoops_lib` | `/home/you/xoops_lib` |
+| `XOOPS_VAR_PATH` | `C:/wamp64/www/mysite/xoops_data` | `/home/you/xoops_data` |
+| `XOOPS_URL` | `http://localhost/mysite` | `https://example.com` |
+| `XOOPS_COOKIE_DOMAIN` | `localhost` | `example.com`, or empty |
 
-Open _mainfile.php_ in your editor. Change the values for the defines shown in the chart above from the old values, to the appropriate values for the new site.
+**`data/secure.php` in `xoops_data`:** `XOOPS_DB_HOST`, `XOOPS_DB_USER`, `XOOPS_DB_PASS` and `XOOPS_DB_NAME`. Keep `XOOPS_DB_PREFIX` as it is.
 
-Keep notes of the old an new values, as we will need to make similar changes in other places in some later steps.
+Themes and menus can also contain the old address. Search all files for it with your editor.
 
-As an example, if you are moving a site from your local PC to a commercial hosting service, your values might look like this:
+Then upload everything to the new server.
 
-| Name | Old Value in mainfile.php | New Value in mainfile.php |
-| :--- | :--- | :--- |
-| XOOPS\_ROOT\_PATH | c:/wamp/xoopscore27/htdocs | /home8/example/public\_html |
-| XOOPS\_PATH | c:/wamp/xoopscore27/htdocs/xoops\_lib | /home8/example/private/xoops\_lib |
-| XOOPS\_VAR\_PATH | c:/wamp/xoopscore27/htdocs/xoops\_data | /home8/example/private/xoops\_data |
-| XOOPS\_URL | http://localhost/xoops | https://example.com |
-| XOOPS\_COOKIE\_DOMAIN | localhost | example.com |
+## 4. Copy the database
 
-After you have changed _mainfile.php_, save it.
+1. On the old server, open phpMyAdmin, choose the database and select **Export**.
 
-It is possible that some other files may contain hardcoded references to your URL or even paths. This is more likely in customized themes and menus, but with your editor, you can seach across all files, just to be sure.
+   ![Export in phpMyAdmin](../.gitbook/assets/phpmyadmin-export-01.png)
 
-In your editor, do a search across the files in your copy, searching for the old XOOPS\_URL value, and replace it with the new value.
+   If other programs use the same database, choose the custom method and select only the tables with the prefix of your site.
 
-Do the same for the old XOOPS\_ROOT\_PATH value, replacing all occurrences with the new value.
+2. On the new server, choose the empty database and select **Import**.
 
-Keep your notes, because we will have to use them again later with as we move the database.
+If the file is too large for the import, pack it as `.zip` or `.gz`, or ask your host to import it.
 
-#### data/secure.php
+## 5. Replace the old address in the database
 
-| Name | Old Value in data/secure.php | New Value in data/secure.php |
-| :--- | :--- | :--- |
-| XOOPS\_DB\_HOST |  |  |
-| XOOPS\_DB\_USER |  |  |
-| XOOPS\_DB\_PASS |  |  |
-| XOOPS\_DB\_NAME |  |  |
+Articles and settings can contain the old address and the old path. **Do not simply replace them in the SQL file with a text editor.** Some settings store the length of a text, and they break when the length changes.
 
-Open the _data/secure.php_ in the renamed and/or relocated _xoops\_data_ directory in your editor. Change the values for the defines shown in the chart above from the old values, to the appropriate values for the new site.
+Use a tool that knows this, such as [Search Replace DB for XOOPS](https://github.com/geekwright/srdb):
 
-#### Other Files
+1. Install it as described there, in a folder with a name that is hard to guess.
+2. Enter the old and the new address. Start with the dry run, which only shows what would change.
 
-There may be other files that may need attention when your site moves. Some common examples are API keys for various services that may be tied to the domain, such as:
+   ![Search and replace](../.gitbook/assets/srdb-01.png)
 
-* Google Maps
-* Recaptch2
-* Like buttons
-* Link sharing and/or advertising such as Shareaholic or AddThis
+3. If the list looks right, start the live run.
 
-Changing these types of associations cannot easily be automated, as the connections to the old domain are typically part of the registration on the service side. In some cases, this may simply add or changing the domain associated with the service.
+   ![The list of changes](../.gitbook/assets/srdb-02.png)
 
-### Copy the Files to the New Site
+4. Do the same with the old and the new path of the web root.
+5. **Delete the tool from the server at once.** Anyone who finds it can change your whole database.
 
-Copy your now modified files to your new site. The techniques are the same as were used during [Installation](../installation/installation/), i.e. using FTP.
+## 6. Check the site
 
-## Copy the Existing Site Database
+* Open the new site and sign in. If you are signed out again at once, check `XOOPS_URL` and `XOOPS_COOKIE_DOMAIN`.
+* Look at articles with images, send a test e-mail, and try the search.
+* Keys for services such as reCAPTCHA or maps are often valid for one domain only. Add the new domain there.
+* Make `mainfile.php` read-only, and turn the site on.
 
-### Backup the Database from the Old Server
-
-For this step, using _phpMyAdmin_ is highly recommended. Log in to _phpMyAdmin_ for your existing site, select your database, and choose _Export_.
-
-The default setting are usually fine, so just select "Export method" of _Quick_ and "Format" of _SQL_.
-
-Use the _Go_ button to download the database backup.
-
-![Exporting a Database with phpMyAdmin](../.gitbook/assets/phpmyadmin-export-01.png)
-
-If you have tables in your database that are not from XOOPS or its modules, and are NOT supposed to be moved, you should select the "Export method" of _Custom_ and choose just the XOOPS related tables in your database. \(These start with the "prefix" that you specified during the install. You can look up your database prefix in the `xoops_data/data/secure.php` file.\)
-
-### Restore the Database to the New Server
-
-On your new host, using your new database, restore the database using [tools](../tools/tools.md) such as the _Import_ tab in _phpMyAdmin_ \(or _bigdump_ if needed.\)
-
-### Update URLs and Paths in the Database
-
-Update any http links to resources on your site in your database. This can be a huge effort, and there is a [tool](../tools/tools.md) to make this easier.
-
-Interconnect/it has a product called Search-Replace-DB which can help with this. It comes with awareness of Wordpress and Drupal environments built in. As is, this tool can be very helpful, but it is even better when it is aware of your XOOPS. You can find a XOOPS aware version at [https://github.com/geekwright/srdb](https://github.com/geekwright/srdb)
-
-Follow the instructions in the README.md file to download and temporarily install this utility on your site. Earlier, we changed the XOOPS\_URL define. When you run this tool, you want to replace the original XOOPS\_URL definition with the new definition, i.e replace [http://localhost/xoops](http://localhost/xoops) with [https://example.com](https://example.com)
-
-![Using Seach and Replace DB](../.gitbook/assets/srdb-01.png)
-
-Enter your old and new URLs, and choose the dry run option. Review the changes, and if everything looks good, go for the live run option. This step will catch configuration items and links inside your content that refer to your site URL.
-
-![Reviewing Changes in SRDB](../.gitbook/assets/srdb-02.png)
-
-Repeat the process using your old and new values for XOOPS\_ROOT\_PATH.
-
-#### Alternative Approach Without SRDB
-
-Another way to accomplish this step without the srdb tool would be to dump your database, edit the dump in a text editor changing the URLs and paths, and then reloading the database from your edited dump. Yes, that process is involved enough and carries enough risk that people were motivated to create specialized tools such as Search-Replace-DB.
-
-## Try Out Your Relocated Site
-
-At this point, your site should be ready to run in its new environment!
-
-Of course, there can always be problems. Don't be afraid to post any questions on the [xoops.org Forums](https://xoops.org/modules/newbb/index.php).
-
+**Is it a copy for testing?** Leave it turned off or protect it with a password on the web server. Otherwise search engines find it, and it may send e-mail to your real users.

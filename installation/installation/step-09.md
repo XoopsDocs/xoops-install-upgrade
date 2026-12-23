@@ -1,36 +1,29 @@
-# Initial Settings​
+# Tables and administrator
 
-This page collects the information used to create the primary Administrator \(AKA Webmaster\) account.
+## Tables creation
 
-After entering the requested information and correcting any issues, select the "Continue" button to proceed.
+The wizard creates the tables in your database and lists them.
 
-![XOOPS Installer Initial Settings](../../.gitbook/assets/installer-09.png)
+![Tables creation](../../.gitbook/assets/installer-08.png)
 
-## Data Collected in This Step
+If there are errors, the database user may not have all privileges. Correct that in your hosting account. You can go back to the [database pages](step-05.md) in the menu of the wizard.
 
-### Administrator account
+## Initial settings
 
-#### Admin login
+Here you create your account as administrator.
 
-This will be the username used by the adminstrator to log in to the XOOPS system.
+![Initial settings](../../.gitbook/assets/installer-09.png)
 
-#### Admin e-mail
+| Field | What to enter |
+| :--- | :--- |
+| Admin login | Your user name. Avoid `admin`; it is the first name that attackers try. |
+| Admin e-mail | An address that works. You need it if you forget your password. |
+| Admin password | A long password that you use nowhere else |
 
-This the email address used by the XOOPS system to communicate with the administrator. \(Note, this is required for password recovery/reset.\)
+**Generate** suggests a strong password, and **Copy** puts it into the fields. Save it in your password manager before you go on.
 
-#### Admin password
+## Data insertion
 
-This is the password to use for the adminstrator account,
+The wizard fills the tables with the first data. There is nothing to enter; select **Continue**.
 
-#### Confirm password
-
-Use this field to confirm the adminstrator password. It must match the _Admin password_ field.
-
-### Password strength
-
-This section displays the relative strenght of the _Admin password_.
-
-#### Password Generator
-
-You can use this section to generate and use a random password for the account. Select _Generate_ to show a random password. Select _Copy_ to copy the generated password to _Admin password_.
-
+![Data insertion](../../.gitbook/assets/installer-10.png)
