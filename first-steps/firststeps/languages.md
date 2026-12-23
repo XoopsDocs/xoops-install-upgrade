@@ -15,7 +15,7 @@ Titles of blocks that already exist stay in the language of the installation. Yo
 
 ## XOOPS 2.8
 
-Open **System → Languages**. There you can download and install language packs, choose the default language and enable several languages at once. Visitors choose theirs in the Language block, and users in their profile.
+Open **System → Languages**. There you can download and install language packs, choose the default language and enable several languages at once. Visitors choose theirs in the Language block, and users in their profile. [Build a multilingual site](multilingual.md) shows every step with pictures.
 
 If your server has no access to the Internet, copy the files by hand as described for 2.7.
 

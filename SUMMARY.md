@@ -29,6 +29,7 @@
 * [Set up e-mail](first-steps/firststeps/email.md)
 * [Add a module](first-steps/firststeps/modules.md)
 * [Add a language](first-steps/firststeps/languages.md)
+* [Build a multilingual site](first-steps/firststeps/multilingual.md)
 
 ## Upgrade
 
