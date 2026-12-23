@@ -26,8 +26,9 @@ The order of the installation pages, the division into `mainfile.php` and `secur
 | :--- | :--- |
 | PHP 8.4 or higher | Check your hosting account |
 | Smarty 5 in place of Smarty 4 | Module and theme templates that use removed functions need an update |
-| Several languages on one site | Visitors choose their language. Group names, slogan and footer follow it. |
+| Several languages on one site | Visitors choose their language. Group names, slogan and footer follow it. See the [tour with pictures](first-steps/firststeps/multilingual.md). |
 | Language packs in the administration area | No more copying of files |
+| A theme for a single module | The pages of a module can have [their own theme](first-steps/firststeps/multilingual.md#give-a-module-its-own-theme) |
 | One page for the permissions of a module | Used by User Profile, and open to other modules |
 | TinyMCE 5 is no longer included | Choose another editor before you delete its folder |
 | XML-RPC will be removed before the final release | If you publish with an external program over XML-RPC, look for another way |
