@@ -33,7 +33,7 @@ Save files as UTF-8 **without** BOM. A BOM is an invisible mark at the beginning
 
 | Program | System |
 | :--- | :--- |
-| [WampServer](https://www.wampserver.com/) | Windows |
+| [WampServer](https://wampserver.aviatechno.net/) | Windows |
 | [XAMPP](https://www.apachefriends.org/) | Windows, macOS, Linux |
 | [Docker](https://www.docker.com/) | Windows, macOS, Linux; for developers who want to choose each version |
 
