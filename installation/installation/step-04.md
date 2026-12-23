@@ -1,48 +1,35 @@
-# ​Path Setting​
+# Paths
 
-This page collects the information about the file system and web address that XOOPS needs to operate. The installer will attempt to guess this information based on the URL you are using to access it, and the locations of the running PHP scripts.
+XOOPS needs to know where its files are and at which address the site is reached. The wizard fills in what it can find out. Check it, correct it where necessary, and select **Continue**.
 
-After reviewing and correcting any issues, select the "Continue" button to proceed.
+![Paths](../../.gitbook/assets/installer-04-02.png)
 
-![XOOPS Installer Path Settings](../../.gitbook/assets/installer-04-02.png)
+## Physical paths
 
-## Data Collected in This Step
+Enter all paths **without** a slash at the end.
 
-### XOOPS Physical paths
+| Field | What to enter |
+| :--- | :--- |
+| XOOPS documents root physical path | The web root, where you uploaded the contents of `htdocs` |
+| XOOPS data files directory | Your `xoops_data` folder, with its new name and place if you changed them |
+| XOOPS library directory | Your `xoops_lib` folder, in the same way |
 
-#### XOOPS documents root physical path
+## Web locations
 
-Physical path to the XOOPS documents \(served\) directory WITHOUT trailing slash
+**Website location \(URL\)** is the address of your site. XOOPS uses it for all links, so take care with `https://` and `www`.
 
-#### XOOPS data files directory
+**Cookie Domain for the Website** decides where a sign-in is valid:
 
-Physical path to the XOOPS data files \(writable\) directory WITHOUT trailing slash. Locate the folder out of XOOPS document root to make it secure.
+* empty: only for this address. This is right for most sites.
+* `www.example.com`: only for this host name
+* `example.com`: also for other sites below it, such as `blog.example.com`
 
-#### XOOPS library directory
+## If the wizard reports a problem
 
-Physical path to the XOOPS library directory WITHOUT trailing slash. Locate the folder out of XOOPS document root to make it secure.
+**A path is not found.** Check the spelling. On hosting accounts, the full path often starts with `/home/` and your account name.
 
-### Web locations
+![A path is not found](../../.gitbook/assets/installer-04-01.png)
 
-#### Website location \(URL\)
+**The library folder is not accepted.** The wizard looks for the file `vendor/autoload.php` in it. If it is missing, the upload is not complete, or you used a "Source code" archive. Upload `xoops_lib` again from the [release package](../preparations/download-and-upload.md).
 
-Main URL that will be used to access your XOOPS installation. XOOPS will use this to build all URL inside of XOOPS. If you want an _https_ site, be sure to specify it. If you want/don't want a leading _www._ on your site domain, be sure to specify it how you want.
-
-This will default to the URL used to launch the installer.
-
-#### Cookie Domain for the Website
-
-Domain to set cookies. May be blank, the full host from the URL \(www.example.com\), or the registered domain without subdomains \(example.com\) to share across subdomains \(www.example.com and blog.example.com.\)
-
-## Errors
-
-If any of the entered paths cannot be found, an error will be displayed. Correct any issues before continuing.
-
-![XOOPS Installer Path Settings Error](../../.gitbook/assets/installer-04-01.png)
-
-## Help
-
-You can view extended descriptions during the install process. Selecting the "life preserver" icon in the top corner of the page toggles the display of the extended descriptions.
-
-![XOOPS Installer Path Settings Help](../../.gitbook/assets/installer-04-03.png)
-
+**A folder is not writable.** Change its permissions, for example with your FTP program, and try again.

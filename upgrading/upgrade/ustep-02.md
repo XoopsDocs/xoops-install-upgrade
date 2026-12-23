@@ -1,42 +1,40 @@
-# Running Upgrade
+# Run the upgrade
 
-Before running the main upgrader, make sure you have completed the [Preflight Check](preflight.md). The upgrade UI requires preflight to be run at least once and will direct you there if you have not.
-
-Launch the upgrade by pointing your browser to the _upgrade_ directory of your site:
+Open the folder `upgrade` of your site in the browser and sign in as administrator:
 
 ```text
-http://example.com/upgrade/
+https://example.com/upgrade/
 ```
 
-This should show a page like this:
+> Coming from 2.7.4.2, you may have to sign in twice.
 
-![XOOPS Upgrade Startup](../../.gitbook/assets/upgrade-01.png)
+![Start of the upgrade](../../.gitbook/assets/upgrade-01.png)
 
-Select the "Continue" button to proceed.
+1. Finish the [preflight check](preflight.md), if the wizard asks for it.
+2. Confirm that you have a backup.
+3. Select **Continue**. The wizard compares your site with the new version and shows what is missing. Each **Continue** carries out one step.
 
-Each "Continue" advances through another patch. Keep continuing until all patches are applied, and the System Module Update page is presented.
+   ![A step was carried out](../../.gitbook/assets/upgrade-05-applied.png)
 
-![XOOPS Upgrade Applied Patch](../../.gitbook/assets/upgrade-05-applied.png)
+4. The wizard may offer to remove old files that XOOPS no longer uses. Read the list before you agree, in case your own theme uses one of them.
+5. Select **Finish and rename the upgrade folder**.
 
-## What the 2.5.11 → 2.7.0 Upgrade Applies
+The wizard checks what your site needs, not only its version number. So it can show a step even if you upgraded recently. Carry it out; it does no harm to run the wizard twice.
 
-When upgrading from XOOPS 2.5.11 to 2.7.0, the upgrader applies the following patches. Each is presented as a separate step in the wizard so you can confirm what is being changed:
+You can change the language of the wizard at the top of the page.
 
-1. **Remove obsolete bundled PHPMailer.** The bundled copy of PHPMailer inside the Protector module is deleted. PHPMailer is now supplied through Composer in `xoops_lib/vendor/`.
-2. **Remove obsolete HTMLPurifier folder.** Similarly, the old HTMLPurifier folder inside the Protector module is deleted. HTMLPurifier is now supplied through Composer.
-3. **Create the `tokens` table.** A new `tokens` table is added for generic scoped token storage. The table has columns for token id, user id, scope, hash, and issued/expires/used timestamps, and is used by token-based features in XOOPS 2.7.0.
-4. **Widen `bannerclient.passwd`.** The `bannerclient.passwd` column is widened to `VARCHAR(255)` so it can store modern password hashes (bcrypt, argon2) instead of the legacy narrow column.
-5. **Add session cookie preferences.** Two new preferences are inserted: `session_cookie_samesite` (for the SameSite cookie attribute) and `session_cookie_secure` (to force HTTPS-only cookies). See [After the Upgrade](ustep-04.md) for how to review these after the upgrade completes.
+## What the steps do
 
-None of these steps touch your content data. Your users, posts, images, and module data remain untouched.
+| Step | The most important changes |
+| :--- | :--- |
+| 2.5.11 to 2.7.0 | New table `tokens`, for example for links to reset a password. Settings for safer cookies. Longer fields for passwords of banner clients and names of images. Old libraries are removed from Protector. |
+| 2.7.0 to 2.7.1 | Checks the templates and clears the compiled ones |
+| 2.7.1 to 2.7.3 | Faster comments, setting for "Who is online" |
+| 2.7.3 to 2.7.4 | Two-factor sign-in, settings for the editors, more smileys |
+| 2.7.4 to 2.7.5 | Protection of `xoops_data` on Apache 2.4, faster cleaning of old sign-ins, removal of files that are no longer used |
 
-## Choosing a Language
+Your articles, users, images and settings stay as they are.
 
-The main XOOPS distribution comes with English support. Support for additional locales is supplied by [XOOPS Local support sites](https://xoops.org/modules/xoopspartners/). This support can come in the form of a customized distribution, or additional files to add to the main distribution.
+> **XOOPS 2.8:** One more step prepares the site for several languages. It adds two tables, for languages and for your own texts, and a field for the language of each user.
 
-XOOPS translations are maintained on [transifex](https://www.transifex.com/xoops/public/)
-
-If your XOOPS Upgrader has additional language support, you can change the language by selecting the language icon in the top menus, and choosing a different language.
-
-![XOOPS Upgrade Language](../../.gitbook/assets/upgrade-02-change-language.png)
-
+Next: [After the upgrade](ustep-04.md)

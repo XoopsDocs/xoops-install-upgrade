@@ -1,81 +1,46 @@
-# Preparations for Upgrade​
+# Back up and copy the files
 
-## Turn Site Off
+## Turn the site off
 
-Before starting the XOOPS upgrade proccess, you should set the "Turn your site off?" item to _Yes_ in the Preferences -&gt; System Options -&gt; General Settings page in the Administration Menu.
+In the preferences of the System module, under **General Settings**, set **Turn your site off?** to **Yes**. Visitors then see this message, and nobody changes data during the upgrade:
 
-This keeps users from encountering a broken site during the upgrade. It also keeps contention for resources to a minimum to ensure a smoother upgrade.
+![The site is turned off](../../.gitbook/assets/mobile-site-closed.png)
 
-Instead of errors and a broken site, your visitors will see something like this:
+## Back up
 
-![Site Closed on Mobile](../../.gitbook/assets/mobile-site-closed.png)
+You need both parts. A backup of the files alone does not bring the site back after the database has changed.
 
-## Backup
+* **Files:** the web root, `xoops_data` and `xoops_lib`. Download them with FTP, or use the backup function of your host.
+* **Database:** in phpMyAdmin, choose your database and then **Export**. The quick method in SQL format is right for most sites.
 
-It is a good idea to use the XOOPS administration _Maintenance_ section to _Clean cache folder_ for all caches before making a full backup of your site files. With the site off, using the _Empty the sessions table_ is also recommended so that if a restore is needed, the stale sessions will not be part of it.
+![Export in phpMyAdmin](../../.gitbook/assets/phpmyadmin-export-01.png)
 
-### Files
+Under **System → Maintenance** you can clear the caches first. That makes the backup smaller.
 
-The file backup can be made with FTP, copying all files to your local machine. If you have direct shell access to the server, it can be _much_ faster to make a copy \(or an archive copy\) there.
+Check that the backup is complete before you go on: the SQL file is not empty, and it ends with a complete line.
 
-### Database
+## Copy the new files
 
-For making a database backup, you can use the built in functions in the XOOPS administration _Maintenance_ section. You can also use the _Export_ functions in _phpMyAdmin_, if available. If you have shell access, you can use the _mysql_ command to dump your database.
+Download and unpack the [new version](../../installation/preparations/download-and-upload.md).
 
-Being fluent in backing up, and _restoring_ your database is an important webmaster skill. There are many online resources that you can use to learn more about these operations as appropriate to your installation, such as [http://webcheatsheet.com/sql/mysql\_backup\_restore.php](http://webcheatsheet.com/sql/mysql_backup_restore.php)
+> **XOOPS 2.8:** Take the package with `upgrade` in its name. It has no folder `install`.
 
-![phpMyAdmin Export](../../.gitbook/assets/phpmyadmin-export-01.png)
+1. **Replace `vendor`.** In your `xoops_lib` folder, move the old folder `vendor` to a place outside the web root. Then upload the new one from `htdocs/xoops_lib`. Do not copy it over the old one: files that were removed for security reasons would stay there.
+2. **Copy the rest of `htdocs/xoops_lib`** over your `xoops_lib`. Do not delete the folder itself; it also holds parts of your modules.
+3. **Copy `htdocs/xoops_data`** over your `xoops_data`. Your settings stay, because the package contains only templates for them.
+4. **Copy everything else in `htdocs`** over the web root, but **not the folder `install`**.
+5. **Copy the folder `upgrade`** from the package to the web root.
 
-## Copy New Files to the Site
+**Did you move `xoops_data` and `xoops_lib`?** Then the new files go to the moved folders. The lines `XOOPS_PATH` and `XOOPS_VAR_PATH` in `mainfile.php` show where they are. Do not create a second pair in the web root.
 
-Copying the new files to your site is virtually identical to the [Preparations](../../installation/preparations/) step during installation. You should copy the _xoops\_data_ and _xoops\_lib_ directories to wherever these were relocated during the install. Then, copy the rest of the contents of the distribution's _htdocs_ directory \(with a few exceptions covered in the next section\) over the existing files and directories in your web root.
+## Files that you changed yourself
 
-In XOOPS 2.7.0, copying a new distribution on top of an existing site **will not overwrite existing configuration files** such as `mainfile.php` or `xoops_data/data/secure.php`. This is a welcome change from earlier versions, but you should still make a full backup before starting.
+The new files replace the old ones. If you changed files of XOOPS, keep your versions and compare them afterwards. These are the usual places:
 
-Copy the entire _upgrade_ directory from the distribution to your web root, creating an _upgrade_ directory there.
+* a theme that comes with XOOPS, if you changed it without renaming it
+* `class/textsanitizer`, `class/captcha` and `class/xoopseditor`
+* a copy of `extras/login.php`. Replace it with the new file; an old copy skips the two-factor sign-in.
 
-## Run the Smarty 4 Preflight Check
+`mainfile.php`, `uploads` and everything in `xoops_data/configs` stay as they are.
 
-Before launching the main `/upgrade/` workflow, you must run the preflight scanner shipped in the `upgrade/` directory. It examines your existing themes and module templates for Smarty 4 compatibility issues and can automatically repair many of them.
-
-1. Point your browser at _your-site-url_/upgrade/preflight.php
-2. Log in with an administrator account
-3. Run the scan and review the report
-4. Apply any automatic repairs offered, or fix flagged templates manually
-5. Re-run the scan until it is clean
-6. Only then continue to the main upgrade
-
-See the [Preflight Check](preflight.md) page for a full walkthrough.
-
-### Things You Might Not Want To Copy Over
-
-You should not recopy the _install_ directory into a working XOOPS system. Leaving the install folder in your XOOPS installation exposes your system to potential security issues. The installer randomly renames it, but you should delete it and make sure you don't copy in another one.
-
-There are some files you may have editied to customize your site, and you will want to preserve those. Here is a list of common customizations.
-
-* _xoops\_data/configs/xoopsconfig.php_ if it has been changed since the site was installed
-* any directories in _themes_ if customized for your site. In this case you may want to compare files to identify useful updates.
-* any file in _class/captcha/_ starting with "config" if it has been changed since the site was installed
-* any customizations in _class/textsanitizer_
-* any customizations in _class/xoopseditor_
-
-If you realize after the upgrade that something was accidentally overwritten, don't panic -- that is why you started with a full backup. _\(You did make a backup, right?\)_
-
-## Check mainfile.php (Upgrading from Pre-2.5 XOOPS)
-
-This step only applies if you are upgrading from an old XOOPS version (2.3 or earlier). If you are upgrading from XOOPS 2.5.x you can skip this section.
-
-Old versions of XOOPS required some manual changes to be made in `mainfile.php` to enable the Protector module. In your web root you should have a file named `mainfile.php`. Open that file in your editor and look for these lines:
-
-```php
-include XOOPS_TRUST_PATH.'/modules/protector/include/precheck.inc.php' ;
-```
-
-and
-
-```php
-include XOOPS_TRUST_PATH.'/modules/protector/include/postcheck.inc.php' ;
-```
-
-Remove these lines if you find them, and save the file before continuing.
-
+Next: [Preflight check](preflight.md)

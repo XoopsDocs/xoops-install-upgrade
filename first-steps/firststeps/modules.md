@@ -1,54 +1,43 @@
 # Add a module
 
-Modules are the building blocks of XOOPS systems. Modules provide specific functionality that you can easily add to your XOOPS site. Modules can add calendars, forums, image galleries, article management and more.
+Modules add functions to your site: articles, forums, calendars, galleries and more.
 
-XOOPS maintains an "organization" consisting of modules on GitHub here: [https://github.com/XoopsModules25x](https://github.com/XoopsModules25x)
+## Where to find modules
 
-> The `25x` in the organization name is historical — it dates from the XOOPS 2.5.x series but remains the canonical module repository for XOOPS 2.7.0 as well. XOOPS 2.7.0 core itself links administrators to this organization from the System module. Many modules hosted there have been updated for PHP 8.2+ and XOOPS 2.7.0 compatibility; check each module's README and releases for current support information.
+* [XoopsModules27x](https://github.com/XoopsModules27x): modules for XOOPS 2.7
+* [XoopsModules25x](https://github.com/XoopsModules25x): the large collection from the time of XOOPS 2.5. Many of these modules also run on 2.7, but not all. Read the notes of the module before you install it.
 
-For our example, we will add an article management module called "Publisher" to a new system. Publisher can be used to manage any kind of articles. It provides a hierarchical category system to organize articles, article submission and editing, an extensive permission system to control viewing and editing rights, and article syndication using RSS.
+The release notes of XOOPS name modules that were released together with it. For 2.7.5 these are [Publisher 2.0.0](https://github.com/mambax7/publisher/releases/tag/v2.0.0) \(articles\), [NewBB 5.1.0](https://github.com/mambax7/newbb/releases/tag/v5.1.0) \(forum\) and [XoopsPoll 2.1.0](https://github.com/mambax7/xoopspoll/releases/tag/v2.1.0) \(polls\).
 
-The _publisher_ repository can be found here: [https://github.com/XoopsModules25x/publisher](https://github.com/XoopsModules25x/publisher)
+> **XOOPS 2.8:** Modules need templates that work with Smarty 5. Test a module on a copy of your site first.
 
-## Download the Module
+## Example: Publisher
 
-On GitHub, locate the _Releases_ link on the repository page.
+1. Open the releases page of the module and download the package.
 
-![XOOPS Module on GitHub](../../.gitbook/assets/module-github-01.png)
+   ![Releases of a module](../../.gitbook/assets/module-github-02.png)
 
-Follow the releases tag, and locate the _Latest Release_
+2. Unpack it on your computer.
 
-![XOOPS Module Release on GitHub](../../.gitbook/assets/module-github-02.png)
+   ![The unpacked package](../../.gitbook/assets/module-extract-01.png)
 
-Download the release archive \(your prefernce of either .zip or .tar.gz flavor.\) Extract the contents of the archive.
+3. The folder must have the name of the module only: `publisher`, not `publisher-2.0.0`. Rename it if necessary.
+4. Upload it to the folder `modules` of your site.
 
-![Extracting the XOOPS Module Source Code](../../.gitbook/assets/module-extract-01.png)
+   ![Upload the module](../../.gitbook/assets/module-upload-01.png)
 
-The archive will have a name composed of the repository name \(i.e. publisher\) followed by a dash, and the release version tag. When you are preparing the extracted archive to upload to your XOOPS site, remove everything from the dash and after it from the folder name. In this case, it should just be "publisher" and not something like "publisher-v1.04\_Final".
+5. In the administration area, open **Modules** and show the modules that are not installed yet.
 
-Upload the _publisher_ directory and all of its contents to the _modules_ directory in the web root of your XOOPS installation.
+   ![Modules](../../.gitbook/assets/module-install-02.png)
 
-![Uploading a Module to Your XOOPS System](../../.gitbook/assets/module-upload-01.png)
+6. Install the module and confirm.
 
-Once the module files are uploaded, enter the Administration area of your XOOPS system, and select _Modules_
+   ![Install the module](../../.gitbook/assets/module-install-03.png)
 
-![XOOPS Module Administration](../../.gitbook/assets/module-install-01.png)
+XOOPS shows what it did. Then open the module, create the first categories, and check who may read and write under its permissions.
 
-From the module list, select the _Install Module_ button.
+![Articles on the home page](../../.gitbook/assets/add-module-06.png)
 
-![XOOPS Install Module](../../.gitbook/assets/module-install-02.png)
+## Update a module
 
-This will show a list of modules which are available on your system, which have not been installed. The module install process uses instructions in the module's files to set up its requirements, such as database tables, preference options, blocks and peermissions. Once a this process is completed, the new module is availble for use.
-
-To install _publisher_, select the install action, and confirm the install.
-
-![XOOPS Installable Modules](../../.gitbook/assets/module-install-03.png)
-
-The system will present a report of actions taken during the installation process.
-
-At this point, _publisher_ is installed, and ready for you to start using it. Your first steps will be to establish categories, set permissions and begin adding articles. Once you have articles, you may wish to add some blocks to highlight important or new content.
-
-![Publisher Block on Home Page](../../.gitbook/assets/add-module-06.png)
-
-For more information on using _publisher_, please see the [XOOPS Publisher Module Tutorial](https://www.gitbook.com/read/book/xoops/publisher-tutorial).
-
+Back up files and database, copy the new files over the old ones, and select **Update** for this module under **Modules**.
