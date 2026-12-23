@@ -16,6 +16,6 @@ These are its pages:
 | Modules installation | [Modules](step-13.md) |
 | Welcome | [Finish](step-15.md) |
 
-**Continue** takes you to the next page. The life preserver icon at the top shows or hides explanations of the fields.
+**Continue** takes you to the next page. **Show/hide help text**, on pages with fields to fill in, explains the fields.
 
-> The pictures in this chapter are from an earlier version. The pages look different now, but they ask for the same things.
+> The pictures in this guide show XOOPS 2.7.5.

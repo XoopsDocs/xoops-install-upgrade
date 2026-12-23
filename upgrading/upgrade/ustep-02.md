@@ -14,6 +14,8 @@ https://example.com/upgrade/
 2. Confirm that you have a backup.
 3. Select **Continue**. The wizard compares your site with the new version and shows what is missing. Each **Continue** carries out one step.
 
+   If it shows a list of files and folders instead, it needs [permission to write](ustep-03.md#the-wizard-cannot-write-a-file).
+
    ![A step was carried out](../../.gitbook/assets/upgrade-05-applied.png)
 
 4. The wizard may offer to remove old files that XOOPS no longer uses. Read the list before you agree, in case your own theme uses one of them.
@@ -27,6 +29,7 @@ You can change the language of the wizard at the top of the page.
 
 | Step | The most important changes |
 | :--- | :--- |
+| 2.5.10 to 2.5.11 | Can also appear on a site with 2.5.11. Among other things, it removes old `index.html` files that were replaced by `index.php`. |
 | 2.5.11 to 2.7.0 | New table `tokens`, for example for links to reset a password. Settings for safer cookies. Longer fields for passwords of banner clients and names of images. Old libraries are removed from Protector. |
 | 2.7.0 to 2.7.1 | Checks the templates and clears the compiled ones |
 | 2.7.1 to 2.7.3 | Faster comments, setting for "Who is online" |

@@ -23,9 +23,29 @@ Also look at the error log of PHP in your hosting account.
 
 ![A file is not writable](../../.gitbook/assets/upgrade-03-make-writable.png)
 
-Allow writing to the file, for example with your FTP program, and reload the page. Make `mainfile.php` read-only again afterwards.
+The upgrade deletes files that XOOPS no longer uses. Coming from 2.5, the web server therefore needs write access to these folders **and to everything in them**. On many hosting accounts it has that already. If you see the list, allow it for the time of the upgrade.
+
+On the command line, on Debian and Ubuntu:
+
+```text
+chgrp -R www-data public_html xoops_lib
+chmod -R g+w public_html xoops_lib
+```
+
+With an FTP program, change the permissions of the listed folders, and let it include the subfolders and files:
 
 ![Change the permissions](../../.gitbook/assets/upgrade-04-change-permissions.png)
+
+Then select **Continue** again.
+
+**Take the permission away again after the upgrade.** `uploads` keeps it, and so does `xoops_data`:
+
+```text
+chmod -R g-w public_html xoops_lib
+chmod -R g+w public_html/uploads
+```
+
+**Task deletepurifier failed:** the listed folders are writable, but their subfolders are not. Change the permissions of the subfolders too, and select **Continue** again.
 
 ## Finish cannot be selected
 
@@ -38,7 +58,7 @@ Then reload the page.
 
 ## The upgrade folder is not renamed
 
-This happens on some Windows servers. The upgrade itself is complete. Delete the folder `upgrade` yourself.
+This happens on some Windows servers, and when the web server may not write to the web root. The upgrade itself is complete. Delete the folder `upgrade` yourself.
 
 ## A class or a file is not found
 

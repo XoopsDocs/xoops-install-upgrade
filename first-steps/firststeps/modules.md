@@ -13,7 +13,7 @@ The release notes of XOOPS name modules that were released together with it. For
 
 ## Example: Publisher
 
-1. Open the releases page of the module and download the package.
+1. Open the releases page of the module and download the package. It is listed under **Assets**.
 
    ![Releases of a module](../../.gitbook/assets/module-github-02.png)
 
@@ -26,17 +26,19 @@ The release notes of XOOPS name modules that were released together with it. For
 
    ![Upload the module](../../.gitbook/assets/module-upload-01.png)
 
-5. In the administration area, open **Modules** and show the modules that are not installed yet.
+5. In the administration area, open **Modules** and select **Install module**. The number behind it says how many modules are waiting.
 
    ![Modules](../../.gitbook/assets/module-install-02.png)
 
-6. Install the module and confirm.
+6. Select the green plus sign of the module and confirm.
 
    ![Install the module](../../.gitbook/assets/module-install-03.png)
 
 XOOPS shows what it did. Then open the module, create the first categories, and check who may read and write under its permissions.
 
-![Articles on the home page](../../.gitbook/assets/add-module-06.png)
+This is Publisher with its sample articles:
+
+![Articles in Publisher](../../.gitbook/assets/add-module-06.png)
 
 ## Update a module
 
