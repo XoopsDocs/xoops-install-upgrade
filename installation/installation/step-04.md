@@ -32,4 +32,26 @@ Enter all paths **without** a slash at the end.
 
 **The library folder is not accepted.** The wizard looks for the file `vendor/autoload.php` in it. If it is missing, the upload is not complete, or you used a "Source code" archive. Upload `xoops_lib` again from the [release package](../preparations/download-and-upload.md).
 
-**A folder is not writable.** Change its permissions, for example with your FTP program, and try again.
+**A file or folder is not writable.** The wizard lists it with "is NOT writable" and stays on this page until that is solved.
+
+![mainfile.php is not writable](../../.gitbook/assets/installer-04-03.png)
+
+On many hosting accounts, the web server works with your own user name and may write everywhere. If not, change the permissions with your FTP program, or on the command line. On Debian and Ubuntu, the group of the web server is usually `www-data`:
+
+```text
+chgrp -R www-data xoops_data public_html/uploads
+chmod -R g+w xoops_data public_html/uploads
+```
+
+**mainfile.php is not writable:** this file does not exist yet, and the web server may not create it. You do not need to make the whole web root writable. Copy `extras/mainfile.php` to the web root and allow writing to this one file:
+
+```text
+chgrp www-data public_html/mainfile.php
+chmod g+w public_html/mainfile.php
+```
+
+The folder `extras` is in the release package, next to `htdocs`.
+
+> **XOOPS 2.8:** If your package does not include it, you find the file in the [source code](https://github.com/XOOPS/xoops/tree/2.8.x/extras).
+
+Then select **Continue** again.

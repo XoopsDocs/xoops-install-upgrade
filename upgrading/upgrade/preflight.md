@@ -23,6 +23,8 @@ Select **Run Scan**.
 
 ## Understand the result
 
+![Result of the preflight check](../../.gitbook/assets/upgrade-02-preflight.png)
+
 | Result | What to do |
 | :--- | :--- |
 | **Smarty 4 blockers** | These templates contain PHP code. They will not work. Update the module or theme, or change the template. |

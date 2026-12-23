@@ -25,7 +25,7 @@ Download and unpack the [new version](../../installation/preparations/download-a
 
 > **XOOPS 2.8:** Take the package with `upgrade` in its name. It has no folder `install`.
 
-1. **Replace `vendor`.** In your `xoops_lib` folder, move the old folder `vendor` to a place outside the web root. Then upload the new one from `htdocs/xoops_lib`. Do not copy it over the old one: files that were removed for security reasons would stay there.
+1. **Replace `vendor`.** In your `xoops_lib` folder, move the old folder `vendor` to a place outside the web root. Then upload the new one from `htdocs/xoops_lib`. Do not copy it over the old one: files that were removed for security reasons would stay there. Coming from 2.5, there is no such folder yet; just upload the new one.
 2. **Copy the rest of `htdocs/xoops_lib`** over your `xoops_lib`. Do not delete the folder itself; it also holds parts of your modules.
 3. **Copy `htdocs/xoops_data`** over your `xoops_data`. Your settings stay, because the package contains only templates for them.
 4. **Copy everything else in `htdocs`** over the web root, but **not the folder `install`**.
